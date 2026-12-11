@@ -1,0 +1,52 @@
+[build-system]
+requires = ["poetry-core>=2.0.0", "poetry-dynamic-versioning>=1.0.0,<2.0.0"]
+build-backend = "poetry_dynamic_versioning.backend"
+
+[project]
+name = "ppt_doc_2_pdf"
+description = "script to convert ppt/pptx/doc/docx files to pdf"
+license = "LICENSE"
+readme = "README.md"
+keywords = ["ppt", "doc", "pdf", "converter"]
+authors = [
+    { name = "Fernando Casale Neto", email = "fcasalen@gmail.com" }
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+]
+requires-python = ">=3.11, <4.0"
+dynamic = ["version", "dependencies"]
+
+[tool.poetry]
+packages = [{include = "ppt_doc_2_pdf", from = "src"}]
+version = "0.0.0"
+
+[tool.poetry-dynamic-versioning]
+enable = true
+vcs = "git"
+format = "{base}"
+
+[tool.poetry.dependencies]
+comtypes = "^1.4.15"
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^4.5.1"
+pytest-cov = "^7.0.0"
+detect-secrets = "^1.5.0"
+pytest = "^9.0.2"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.json]
+pretty_print = true
+
+[tool.ruff.lint]
+select = ["I", "F", "E", "W", "C", "N"]
+
+[tool.ruff.format]
+docstring-code-format = true
